@@ -1,0 +1,27 @@
+BE 
+
+Tạo file AGENTS.md ở root repo BE hiện tại.
+
+Nội dung AGENTS.md phải cấu hình Codex tự áp rule BE PetroCloud khi workspace path có `sp-be` hoặc project dùng `SPS.POS.*`, `FW.WAPI.Core`, `RequestDTO`, `ResponseDTO`, `ApiBaseController`, `BaseService`.
+
+Rule bắt buộc:
+- Trước khi code phải đọc và tuân thủ rule BE.
+- Nếu máy này không có `D:\rule code\be\rule-code.md` và `D:\rule code\be\project-overview.md`, hãy báo thiếu file rule thay vì tự đoán.
+- Nếu module không có trong Dashboard/Sale, vẫn tuân thủ rule BE và tham khảo module tương tự nhất trong Dashboard/Sale.
+- Ưu tiên method core `_repo`, `_baseService`, `IBaseService`.
+- Search/list API phải theo `SearchDTO`, paging/non-paging phải đúng contract `ResponseDTO.Data` và `ResponseDTO.Total`.
+
+Dùng nội dung từ file mẫu:
+D:\rule code\be\codex-setup.md
+
+
+FE
+Đọc 2 file sau và tạo Knowledge Items cho project:
+- D:\rule code\fe\rule-code.md
+- D:\rule code\fe\project-overview.md
+Tạo KI tại: C:\Users\<USERNAME>\.gemini\antigravity-ide\knowledge\sp-fe-station-rules\
+Gồm:
+1. metadata.json — scope áp dụng cho tất cả workspace sp-fe-* 
+2. artifacts/quick-reference.md — tóm tắt nhanh toàn bộ rules
+Lưu ý: Rule 0 là quan trọng nhất — ĐƯỢC sửa code cũ nhưng PHẢI đảm bảo 
+cả logic cũ và mới đều chạy đúng.
