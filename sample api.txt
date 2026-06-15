@@ -1,0 +1,59 @@
+1. API Lấy Danh Sách Xe Active
+Dùng generic search:
+POST Vehicle/Search
+{
+  "Searching": [
+    {
+      "SearchField": "Status",
+      "SearchCondition": "Equal",
+      "SearchValue": true
+    }
+  ],
+  "Fields": [
+    "Code",
+    "CustomerCode",
+    "CompanyCode",
+    "CustomerTypeCode",
+    "TenantCompanyCode",
+    "Status"
+  ],
+  "SortDTO": {
+    "SortBy": "Code",
+    "Sort": "asc"
+  }
+}
+2. API Lấy Customer/Policy Theo Xe
+Endpoint mới:
+POST PriceAgreementPriorityOfVehicle/GetActivePricePolicyInfoOfVehicle
+Trường hợp đứng từ CHXD, truyền StationCode:
+{
+  "PostObject": {
+    "VehicleCode": "BIEN_SO_XE",
+    "StationCode": "CT.xxxx"
+  }
+}
+Nếu cần chặt hơn, truyền thêm thông tin xe đã chọn:
+{
+  "PostObject": {
+    "VehicleCode": "BIEN_SO_XE",
+    "StationCode": "CT.xxxx",
+    "CustomerCode": "KHTT3Q.142.PL74",
+    "CustomerTypeCode": "LKH.0001",
+    "TenantCompanyCode": "CT.xxxx"
+  }
+}
+Response mẫu:
+{
+  "Code": 900,
+  "Message": "OK",
+  "Data": {
+    "VehicleCode": "BIEN_SO_XE",
+    "CustomerCode": "KHTT3Q.142.PL74",
+    "CustomerTypeCode": "LKH.0001",
+    "CompanyCode": "CT.xxxx",
+    "TenantCompanyCode": "CT.xxxx",
+    "PricePolicyCode": "13597790784",
+    "PolicyCode": "KHTT3Q.142.PL74"
+  },
+  "Total": 1
+}
